@@ -6,6 +6,7 @@
 <title>✨ Rainbow Notepad ✨</title>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
+  /* ----- todo tu CSS original se mantiene igual ----- */
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
   :root {
@@ -30,577 +31,270 @@
     cursor: none;
   }
 
-  /* ── Starfield ── */
-  #stars {
-    position: fixed; inset: 0; pointer-events: none; z-index: 0;
-    overflow: hidden;
-  }
-  .star {
-    position: absolute;
-    border-radius: 50%;
-    animation: twinkle var(--d) ease-in-out infinite alternate;
-  }
-  @keyframes twinkle {
-    from { opacity: 0.1; transform: scale(0.8); }
-    to   { opacity: 1;   transform: scale(1.2); }
-  }
+  #stars { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+  .star { position: absolute; border-radius: 50%; animation: twinkle var(--d) ease-in-out infinite alternate; }
+  @keyframes twinkle { from { opacity: 0.1; transform: scale(0.8); } to { opacity: 1; transform: scale(1.2); } }
 
-  /* ── Aurora background ── */
-  .aurora {
-    position: fixed; inset: 0; pointer-events: none; z-index: 0;
-    background:
-      radial-gradient(ellipse 80% 40% at 20% 80%, rgba(0,255,136,0.12) 0%, transparent 60%),
-      radial-gradient(ellipse 60% 50% at 80% 20%, rgba(136,68,255,0.15) 0%, transparent 60%),
-      radial-gradient(ellipse 70% 45% at 50% 50%, rgba(0,170,255,0.08) 0%, transparent 70%);
-    animation: auroraShift 8s ease-in-out infinite alternate;
-  }
-  @keyframes auroraShift {
-    0%   { filter: hue-rotate(0deg)   brightness(1);   }
-    50%  { filter: hue-rotate(60deg)  brightness(1.3); }
-    100% { filter: hue-rotate(-40deg) brightness(0.9); }
-  }
+  .aurora { position: fixed; inset: 0; pointer-events: none; z-index: 0; background: radial-gradient(ellipse 80% 40% at 20% 80%, rgba(0,255,136,0.12) 0%, transparent 60%), radial-gradient(ellipse 60% 50% at 80% 20%, rgba(136,68,255,0.15) 0%, transparent 60%), radial-gradient(ellipse 70% 45% at 50% 50%, rgba(0,170,255,0.08) 0%, transparent 70%); animation: auroraShift 8s ease-in-out infinite alternate; }
+  @keyframes auroraShift { 0% { filter: hue-rotate(0deg) brightness(1); } 50% { filter: hue-rotate(60deg) brightness(1.3); } 100% { filter: hue-rotate(-40deg) brightness(0.9); } }
 
-  /* ── Custom cursor ── */
-  #cursor {
-    position: fixed; width: 18px; height: 18px;
-    border-radius: 50%;
-    pointer-events: none; z-index: 9999;
-    mix-blend-mode: screen;
-    transform: translate(-50%, -50%);
-    transition: width 0.15s, height 0.15s;
-    animation: cursorRainbow 2s linear infinite;
-  }
-  @keyframes cursorRainbow {
-    0%   { background: var(--r); box-shadow: 0 0 12px 4px var(--r); }
-    15%  { background: var(--o); box-shadow: 0 0 12px 4px var(--o); }
-    30%  { background: var(--y); box-shadow: 0 0 12px 4px var(--y); }
-    45%  { background: var(--g); box-shadow: 0 0 12px 4px var(--g); }
-    60%  { background: var(--b); box-shadow: 0 0 12px 4px var(--b); }
-    75%  { background: var(--i); box-shadow: 0 0 12px 4px var(--i); }
-    90%  { background: var(--v); box-shadow: 0 0 12px 4px var(--v); }
-    100% { background: var(--r); box-shadow: 0 0 12px 4px var(--r); }
-  }
+  #cursor { position: fixed; width: 18px; height: 18px; border-radius: 50%; pointer-events: none; z-index: 9999; mix-blend-mode: screen; transform: translate(-50%, -50%); transition: width 0.15s, height 0.15s; animation: cursorRainbow 2s linear infinite; }
+  @keyframes cursorRainbow { 0% { background: var(--r); box-shadow: 0 0 12px 4px var(--r); } 15% { background: var(--o); box-shadow: 0 0 12px 4px var(--o); } 30% { background: var(--y); box-shadow: 0 0 12px 4px var(--y); } 45% { background: var(--g); box-shadow: 0 0 12px 4px var(--g); } 60% { background: var(--b); box-shadow: 0 0 12px 4px var(--b); } 75% { background: var(--i); box-shadow: 0 0 12px 4px var(--i); } 90% { background: var(--v); box-shadow: 0 0 12px 4px var(--v); } 100% { background: var(--r); box-shadow: 0 0 12px 4px var(--r); } }
 
-  /* ── Main container ── */
-  .container {
-    position: relative; z-index: 10;
-    width: min(760px, 95vw);
-    display: flex; flex-direction: column; gap: 0;
-  }
+  .container { position: relative; z-index: 10; width: min(760px, 95vw); display: flex; flex-direction: column; gap: 0; }
+  .title { font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: clamp(1.4rem, 4vw, 2.2rem); text-align: center; letter-spacing: 0.1em; margin-bottom: 20px; background: linear-gradient(90deg, var(--r), var(--o), var(--y), var(--g), var(--b), var(--i), var(--v), var(--r)); background-size: 300% 100%; -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; animation: rainbowFlow 4s linear infinite; filter: drop-shadow(0 0 20px rgba(255,100,255,0.6)); }
+  @keyframes rainbowFlow { 0% { background-position: 0% 50%; } 100% { background-position: 300% 50%; } }
 
-  /* ── Title ── */
-  .title {
-    font-family: 'Orbitron', sans-serif;
-    font-weight: 900;
-    font-size: clamp(1.4rem, 4vw, 2.2rem);
-    text-align: center;
-    letter-spacing: 0.1em;
-    margin-bottom: 20px;
-    background: linear-gradient(90deg,
-      var(--r), var(--o), var(--y), var(--g), var(--b), var(--i), var(--v), var(--r));
-    background-size: 300% 100%;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    animation: rainbowFlow 4s linear infinite;
-    filter: drop-shadow(0 0 20px rgba(255,100,255,0.6));
-  }
-  @keyframes rainbowFlow {
-    0%   { background-position: 0% 50%; }
-    100% { background-position: 300% 50%; }
-  }
-
-  /* ── Toolbar ── */
-  .toolbar {
-    background: rgba(255,255,255,0.04);
-    border: 1px solid rgba(255,255,255,0.1);
-    border-bottom: none;
-    border-radius: 20px 20px 0 0;
-    padding: 14px 18px;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    align-items: center;
-    backdrop-filter: blur(20px);
-  }
-
-  .tool-group {
-    display: flex; gap: 6px; align-items: center;
-    padding-right: 10px;
-    border-right: 1px solid rgba(255,255,255,0.1);
-  }
+  .toolbar { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); border-bottom: none; border-radius: 20px 20px 0 0; padding: 14px 18px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; backdrop-filter: blur(20px); }
+  .tool-group { display: flex; gap: 6px; align-items: center; padding-right: 10px; border-right: 1px solid rgba(255,255,255,0.1); }
   .tool-group:last-child { border-right: none; }
-
-  .tool-btn {
-    background: rgba(255,255,255,0.06);
-    border: 1px solid rgba(255,255,255,0.12);
-    border-radius: 8px;
-    color: #fff;
-    font-family: 'Caveat', cursive;
-    font-size: 1rem;
-    padding: 5px 10px;
-    cursor: none;
-    transition: all 0.2s;
-    white-space: nowrap;
-  }
-  .tool-btn:hover {
-    background: rgba(255,255,255,0.15);
-    border-color: rgba(255,255,255,0.35);
-    transform: translateY(-2px);
-    box-shadow: 0 4px 16px rgba(200,100,255,0.3);
-  }
-  .tool-btn.active {
-    border-color: var(--g);
-    box-shadow: 0 0 10px rgba(0,255,136,0.4);
-  }
-
-  /* rainbow color swatches */
-  .swatch {
-    width: 22px; height: 22px;
-    border-radius: 50%;
-    border: 2px solid rgba(255,255,255,0.2);
-    cursor: none;
-    transition: transform 0.2s, box-shadow 0.2s;
-    flex-shrink: 0;
-  }
+  .tool-btn { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; color: #fff; font-family: 'Caveat', cursive; font-size: 1rem; padding: 5px 10px; cursor: none; transition: all 0.2s; white-space: nowrap; }
+  .tool-btn:hover { background: rgba(255,255,255,0.15); border-color: rgba(255,255,255,0.35); transform: translateY(-2px); box-shadow: 0 4px 16px rgba(200,100,255,0.3); }
+  .tool-btn.active { border-color: var(--g); box-shadow: 0 0 10px rgba(0,255,136,0.4); }
+  .swatch { width: 22px; height: 22px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.2); cursor: none; transition: transform 0.2s, box-shadow 0.2s; flex-shrink: 0; }
   .swatch:hover { transform: scale(1.3); }
-  .swatch.selected {
-    border-color: #fff;
-    transform: scale(1.25);
-    box-shadow: 0 0 10px currentColor;
-  }
+  .swatch.selected { border-color: #fff; transform: scale(1.25); box-shadow: 0 0 10px currentColor; }
+  input[type=range] { -webkit-appearance: none; width: 80px; height: 4px; border-radius: 4px; background: linear-gradient(90deg, var(--r), var(--v)); outline: none; cursor: none; }
+  input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; border-radius: 50%; background: #fff; box-shadow: 0 0 8px rgba(200,100,255,0.8); }
+  #sizeLabel { color: rgba(255,255,255,0.7); font-size: 0.9rem; min-width: 28px; }
 
-  /* font size slider */
-  input[type=range] {
-    -webkit-appearance: none;
-    width: 80px; height: 4px;
-    border-radius: 4px;
-    background: linear-gradient(90deg, var(--r), var(--v));
-    outline: none; cursor: none;
-  }
-  input[type=range]::-webkit-slider-thumb {
-    -webkit-appearance: none;
-    width: 14px; height: 14px;
-    border-radius: 50%;
-    background: #fff;
-    box-shadow: 0 0 8px rgba(200,100,255,0.8);
-  }
-  #sizeLabel {
-    color: rgba(255,255,255,0.7);
-    font-size: 0.9rem;
-    min-width: 28px;
-  }
+  .editor-wrap { position: relative; background: rgba(5, 0, 20, 0.85); border: 1px solid rgba(255,255,255,0.1); border-radius: 0 0 20px 20px; overflow: hidden; backdrop-filter: blur(30px); box-shadow: 0 0 60px rgba(136,68,255,0.15), 0 0 120px rgba(0,170,255,0.08), inset 0 1px 0 rgba(255,255,255,0.05); }
+  .editor-wrap::before { content: ''; position: absolute; inset: 0; border-radius: 0 0 20px 20px; padding: 1px; background: linear-gradient(90deg, var(--r), var(--o), var(--y), var(--g), var(--b), var(--i), var(--v), var(--r)); background-size: 300% 100%; animation: rainbowFlow 4s linear infinite; -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none; z-index: 1; }
 
-  /* ── Editor ── */
-  .editor-wrap {
-    position: relative;
-    background: rgba(5, 0, 20, 0.85);
-    border: 1px solid rgba(255,255,255,0.1);
-    border-radius: 0 0 20px 20px;
-    overflow: hidden;
-    backdrop-filter: blur(30px);
-    box-shadow:
-      0 0 60px rgba(136,68,255,0.15),
-      0 0 120px rgba(0,170,255,0.08),
-      inset 0 1px 0 rgba(255,255,255,0.05);
-  }
+  #editor { width: 100%; min-height: 380px; padding: 28px 32px; background: transparent; border: none; outline: none; font-family: 'Caveat', cursive; font-size: 1.5rem; line-height: 1.7; color: #fff; resize: vertical; caret-color: var(--g); }
+  #editor:empty::before, #editor[data-empty="true"]::before { content: attr(data-placeholder); color: rgba(255,255,255,0.2); font-style: italic; pointer-events: none; }
 
-  /* animated border glow */
-  .editor-wrap::before {
-    content: '';
-    position: absolute; inset: 0;
-    border-radius: 0 0 20px 20px;
-    padding: 1px;
-    background: linear-gradient(90deg,
-      var(--r), var(--o), var(--y), var(--g), var(--b), var(--i), var(--v), var(--r));
-    background-size: 300% 100%;
-    animation: rainbowFlow 4s linear infinite;
-    -webkit-mask: linear-gradient(#fff 0 0) content-box,
-                  linear-gradient(#fff 0 0);
-    -webkit-mask-composite: xor; mask-composite: exclude;
-    pointer-events: none; z-index: 1;
-  }
+  .status { display: flex; justify-content: space-between; align-items: center; padding: 10px 18px 0; color: rgba(255,255,255,0.3); font-size: 0.85rem; }
+  .sparkle { position: fixed; pointer-events: none; z-index: 9000; border-radius: 50%; animation: sparkleAnim 0.8s ease-out forwards; }
+  @keyframes sparkleAnim { 0% { opacity: 1; transform: translate(0,0) scale(1); } 100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0); } }
 
-  #editor {
-    width: 100%; min-height: 380px;
-    padding: 28px 32px;
-    background: transparent;
-    border: none; outline: none;
-    font-family: 'Caveat', cursive;
-    font-size: 1.5rem;
-    line-height: 1.7;
-    color: #fff;
-    resize: vertical;
-    caret-color: var(--g);
-  }
-  #editor::placeholder {
-    color: rgba(255,255,255,0.2);
-    font-style: italic;
-  }
-
-  /* ── Status bar ── */
-  .status {
-    display: flex; justify-content: space-between; align-items: center;
-    padding: 10px 18px 0;
-    color: rgba(255,255,255,0.3);
-    font-size: 0.85rem;
-  }
-  .status span { transition: color 0.3s; }
-
-  /* ── Sparkle particles ── */
-  .sparkle {
-    position: fixed;
-    pointer-events: none;
-    z-index: 9000;
-    border-radius: 50%;
-    animation: sparkleAnim 0.8s ease-out forwards;
-  }
-  @keyframes sparkleAnim {
-    0%   { opacity: 1; transform: translate(0,0) scale(1); }
-    100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0); }
-  }
-
-  /* ── Action buttons ── */
-  .actions {
-    display: flex; gap: 10px; justify-content: flex-end;
-    margin-top: 14px;
-  }
-  .action-btn {
-    font-family: 'Orbitron', sans-serif;
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.05em;
-    padding: 9px 20px;
-    border-radius: 50px;
-    border: none; cursor: none;
-    transition: all 0.25s;
-  }
-  .btn-clear {
-    background: rgba(255,255,255,0.07);
-    color: rgba(255,255,255,0.5);
-    border: 1px solid rgba(255,255,255,0.1);
-  }
+  .actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 14px; }
+  .action-btn { font-family: 'Orbitron', sans-serif; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.05em; padding: 9px 20px; border-radius: 50px; border: none; cursor: none; transition: all 0.25s; }
+  .btn-clear { background: rgba(255,255,255,0.07); color: rgba(255,255,255,0.5); border: 1px solid rgba(255,255,255,0.1); }
   .btn-clear:hover { background: rgba(255,50,50,0.2); color: #ff6666; border-color: #ff3333; }
-  .btn-copy {
-    background: linear-gradient(135deg, var(--b), var(--i));
-    color: #fff;
-    box-shadow: 0 0 20px rgba(136,68,255,0.4);
-  }
+  .btn-copy { background: linear-gradient(135deg, var(--b), var(--i)); color: #fff; box-shadow: 0 0 20px rgba(136,68,255,0.4); }
   .btn-copy:hover { transform: translateY(-3px); box-shadow: 0 6px 30px rgba(136,68,255,0.6); }
-  .btn-download {
-    background: linear-gradient(135deg, var(--g), var(--b));
-    color: #000;
-    box-shadow: 0 0 20px rgba(0,255,136,0.3);
-  }
+  .btn-download { background: linear-gradient(135deg, var(--g), var(--b)); color: #000; box-shadow: 0 0 20px rgba(0,255,136,0.3); }
   .btn-download:hover { transform: translateY(-3px); box-shadow: 0 6px 30px rgba(0,255,136,0.5); }
 
-  /* ── Toast ── */
-  .toast {
-    position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(80px);
-    background: rgba(0,255,136,0.15);
-    border: 1px solid var(--g);
-    color: var(--g);
-    font-family: 'Orbitron', sans-serif;
-    font-size: 0.8rem;
-    letter-spacing: 0.05em;
-    padding: 10px 24px;
-    border-radius: 50px;
-    backdrop-filter: blur(20px);
-    box-shadow: 0 0 30px rgba(0,255,136,0.3);
-    transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1), opacity 0.4s;
-    opacity: 0; z-index: 9999;
-  }
+  .toast { position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(80px); background: rgba(0,255,136,0.15); border: 1px solid var(--g); color: var(--g); font-family: 'Orbitron', sans-serif; font-size: 0.8rem; letter-spacing: 0.05em; padding: 10px 24px; border-radius: 50px; backdrop-filter: blur(20px); box-shadow: 0 0 30px rgba(0,255,136,0.3); transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1), opacity 0.4s; opacity: 0; z-index: 9999; }
   .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
 </style>
 </head>
 <body>
-
 <div id="stars"></div>
 <div class="aurora"></div>
 <div id="cursor"></div>
 
 <div class="container">
   <h1 class="title">✦ Rainbow Notepad ✦</h1>
-
   <div class="toolbar">
-    <!-- Color swatches -->
     <div class="tool-group" id="swatches"></div>
-
-    <!-- Special modes -->
     <div class="tool-group">
-      <button class="tool-btn" id="btnRainbow" title="Texto arcoíris animado">🌈 Arcoíris</button>
-      <button class="tool-btn" id="btnGlow"    title="Modo brillo neón">✨ Brillo</button>
-      <button class="tool-btn" id="btnNormal"  title="Texto blanco normal">⬜ Normal</button>
+      <button class="tool-btn" id="btnRainbow" title="Aplicar arcoíris al texto seleccionado">🌈 Arcoíris</button>
+      <button class="tool-btn" id="btnGlow"    title="Aplicar brillo neón al texto seleccionado">✨ Brillo</button>
+      <button class="tool-btn" id="btnNormal"  title="Quitar colores y dejar blanco">⬜ Normal</button>
     </div>
-
-    <!-- Font size -->
     <div class="tool-group" style="gap:8px">
       <span style="color:rgba(255,255,255,0.5);font-size:0.85rem">Tamaño</span>
       <input type="range" id="sizeSlider" min="12" max="48" value="24">
       <span id="sizeLabel">24</span>
     </div>
-
-    <!-- Style -->
     <div class="tool-group">
       <button class="tool-btn" id="btnBold"   title="Negrita">𝐁</button>
       <button class="tool-btn" id="btnItalic" title="Cursiva">𝐼</button>
     </div>
   </div>
-
   <div class="editor-wrap">
-    <div id="editor" contenteditable="true" spellcheck="false"
-         data-placeholder="Escribe tu magia aquí... ✨"></div>
+    <div id="editor" contenteditable="true" spellcheck="false" data-placeholder="Escribe tu magia aquí... ✨"></div>
   </div>
-
   <div class="status">
     <span id="charCount">0 caracteres</span>
     <span id="wordCount">0 palabras</span>
   </div>
-
   <div class="actions">
     <button class="action-btn btn-clear"    id="btnClear">LIMPIAR</button>
     <button class="action-btn btn-copy"     id="btnCopy">COPIAR</button>
     <button class="action-btn btn-download" id="btnDownload">GUARDAR</button>
   </div>
 </div>
-
 <div class="toast" id="toast"></div>
 
 <script>
-// ── Stars ──
-const starsEl = document.getElementById('stars');
-const COLORS = ['#ff0080','#ff6600','#ffdd00','#00ff88','#00aaff','#8844ff','#ff00ff','#ffffff'];
-for (let i = 0; i < 120; i++) {
-  const s = document.createElement('div');
-  s.className = 'star';
-  const size = Math.random() * 3 + 1;
-  s.style.cssText = `
-    width:${size}px; height:${size}px;
-    left:${Math.random()*100}%;
-    top:${Math.random()*100}%;
-    background:${COLORS[Math.floor(Math.random()*COLORS.length)]};
-    --d:${1.5 + Math.random()*3}s;
-    animation-delay:${Math.random()*4}s;
-  `;
-  starsEl.appendChild(s);
-}
-
-// ── Custom cursor ──
-const cursor = document.getElementById('cursor');
-document.addEventListener('mousemove', e => {
-  cursor.style.left = e.clientX + 'px';
-  cursor.style.top  = e.clientY + 'px';
-});
-
-// ── Sparkles on click ──
-document.addEventListener('click', e => {
-  for (let i = 0; i < 10; i++) {
-    const sp = document.createElement('div');
-    sp.className = 'sparkle';
-    const size = 4 + Math.random() * 8;
-    const angle = Math.random() * Math.PI * 2;
-    const dist  = 30 + Math.random() * 60;
-    sp.style.cssText = `
-      left:${e.clientX}px; top:${e.clientY}px;
-      width:${size}px; height:${size}px;
-      background:${COLORS[Math.floor(Math.random()*COLORS.length)]};
-      --dx:${Math.cos(angle)*dist}px;
-      --dy:${Math.sin(angle)*dist}px;
-      box-shadow: 0 0 6px currentColor;
-    `;
-    document.body.appendChild(sp);
-    setTimeout(() => sp.remove(), 800);
+  // ==================== ESTRELLAS ====================
+  const starsEl = document.getElementById('stars');
+  const COLORS = ['#ff0080','#ff6600','#ffdd00','#00ff88','#00aaff','#8844ff','#ff00ff','#ffffff'];
+  for (let i = 0; i < 120; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    const size = Math.random() * 3 + 1;
+    s.style.cssText = `width:${size}px; height:${size}px; left:${Math.random()*100}%; top:${Math.random()*100}%; background:${COLORS[Math.floor(Math.random()*COLORS.length)]}; --d:${1.5 + Math.random()*3}s; animation-delay:${Math.random()*4}s;`;
+    starsEl.appendChild(s);
   }
-});
 
-// ── Color swatches ──
-const swatchColors = [
-  {c:'#ff0080',n:'Rosa'},
-  {c:'#ff6600',n:'Naranja'},
-  {c:'#ffdd00',n:'Amarillo'},
-  {c:'#00ff88',n:'Verde'},
-  {c:'#00aaff',n:'Azul'},
-  {c:'#8844ff',n:'Índigo'},
-  {c:'#ff00ff',n:'Violeta'},
-  {c:'#ffffff',n:'Blanco'},
-];
-let currentColor = '#ffffff';
-let currentMode  = 'normal'; // 'normal' | 'rainbow' | 'glow'
-
-const swatchWrap = document.getElementById('swatches');
-swatchColors.forEach(({c, n}) => {
-  const sw = document.createElement('div');
-  sw.className = 'swatch' + (c === currentColor ? ' selected' : '');
-  sw.style.background = c;
-  sw.style.boxShadow  = `0 0 8px ${c}`;
-  sw.title = n;
-  sw.addEventListener('click', () => {
-    document.querySelectorAll('.swatch').forEach(s => s.classList.remove('selected'));
-    sw.classList.add('selected');
-    currentColor = c;
-    currentMode  = 'normal';
-    syncModeButtons();
-  });
-  swatchWrap.appendChild(sw);
-});
-
-// ── Mode buttons ──
-const btnRainbow = document.getElementById('btnRainbow');
-const btnGlow    = document.getElementById('btnGlow');
-const btnNormal  = document.getElementById('btnNormal');
-
-function syncModeButtons() {
-  [btnRainbow, btnGlow, btnNormal].forEach(b => b.classList.remove('active'));
-  if (currentMode === 'rainbow') btnRainbow.classList.add('active');
-  else if (currentMode === 'glow') btnGlow.classList.add('active');
-  else btnNormal.classList.add('active');
-}
-syncModeButtons();
-
-btnRainbow.addEventListener('click', () => { currentMode = 'rainbow'; syncModeButtons(); });
-btnGlow.addEventListener('click',    () => { currentMode = 'glow';    syncModeButtons(); });
-btnNormal.addEventListener('click',  () => { currentMode = 'normal';  currentColor = '#ffffff'; syncModeButtons(); });
-
-// ── Font size ──
-const sizeSlider = document.getElementById('sizeSlider');
-const sizeLabel  = document.getElementById('sizeLabel');
-const editor     = document.getElementById('editor');
-
-sizeSlider.addEventListener('input', () => {
-  sizeLabel.textContent = sizeSlider.value;
-  editor.style.fontSize = sizeSlider.value + 'px';
-});
-
-// ── Bold / Italic ──
-document.getElementById('btnBold').addEventListener('click',   () => document.execCommand('bold'));
-document.getElementById('btnItalic').addEventListener('click', () => document.execCommand('italic'));
-
-// ── Typing with color ──
-// We color text as the user types by listening to input events
-// and wrapping new characters in spans.
-let rainbowIndex = 0;
-const rainbowSeq = ['#ff0080','#ff6600','#ffdd00','#00ff88','#00aaff','#8844ff','#ff00ff'];
-
-editor.addEventListener('keydown', e => {
-  if (e.key.length !== 1) return; // only printable chars
-  e.preventDefault();
-
-  const sel = window.getSelection();
-  if (!sel.rangeCount) return;
-  const range = sel.getRangeAt(0);
-  range.deleteContents();
-
-  let span = document.createElement('span');
-
-  if (currentMode === 'rainbow') {
-    const c = rainbowSeq[rainbowIndex % rainbowSeq.length];
-    rainbowIndex++;
-    span.style.color = c;
-    span.style.textShadow = `0 0 8px ${c}88`;
-  } else if (currentMode === 'glow') {
-    const c = rainbowSeq[rainbowIndex % rainbowSeq.length];
-    rainbowIndex++;
-    span.style.color = c;
-    span.style.textShadow = `0 0 6px ${c}, 0 0 18px ${c}99, 0 0 40px ${c}44`;
-    span.style.animation = `glowPulse 1.5s ease-in-out infinite alternate`;
-  } else {
-    span.style.color = currentColor;
-    if (currentColor !== '#ffffff') {
-      span.style.textShadow = `0 0 8px ${currentColor}66`;
+  // ==================== CURSOR PERSONALIZADO ====================
+  const cursor = document.getElementById('cursor');
+  document.addEventListener('mousemove', e => { cursor.style.left = e.clientX + 'px'; cursor.style.top = e.clientY + 'px'; });
+  document.addEventListener('click', e => {
+    for (let i = 0; i < 10; i++) {
+      const sp = document.createElement('div');
+      sp.className = 'sparkle';
+      const size = 4 + Math.random() * 8;
+      const angle = Math.random() * Math.PI * 2;
+      const dist = 30 + Math.random() * 60;
+      sp.style.cssText = `left:${e.clientX}px; top:${e.clientY}px; width:${size}px; height:${size}px; background:${COLORS[Math.floor(Math.random()*COLORS.length)]}; --dx:${Math.cos(angle)*dist}px; --dy:${Math.sin(angle)*dist}px; box-shadow: 0 0 6px currentColor;`;
+      document.body.appendChild(sp);
+      setTimeout(() => sp.remove(), 800);
     }
-  }
-
-  span.textContent = e.key;
-  range.insertNode(span);
-
-  // move caret after inserted node
-  const newRange = document.createRange();
-  newRange.setStartAfter(span);
-  newRange.collapse(true);
-  sel.removeAllRanges();
-  sel.addRange(newRange);
-
-  updateStatus();
-});
-
-// Add glow animation dynamically
-const styleTag = document.createElement('style');
-styleTag.textContent = `
-  @keyframes glowPulse {
-    from { filter: brightness(1); }
-    to   { filter: brightness(1.5) drop-shadow(0 0 6px currentColor); }
-  }
-`;
-document.head.appendChild(styleTag);
-
-// Handle placeholder
-editor.addEventListener('input', updateStatus);
-function updateStatus() {
-  const text = editor.innerText;
-  document.getElementById('charCount').textContent =
-    `${text.length} caractere${text.length !== 1 ? 's' : ''}`;
-  const words = text.trim() ? text.trim().split(/\s+/).length : 0;
-  document.getElementById('wordCount').textContent =
-    `${words} palabra${words !== 1 ? 's' : ''}`;
-
-  // Placeholder via pseudo-content trick
-  editor.dataset.empty = text.length === 0 ? 'true' : 'false';
-}
-updateStatus();
-
-// ── Placeholder CSS ──
-const ph = document.createElement('style');
-ph.textContent = `
-  #editor:empty::before,
-  #editor[data-empty="true"]::before {
-    content: attr(data-placeholder);
-    color: rgba(255,255,255,0.2);
-    font-style: italic;
-    pointer-events: none;
-  }
-`;
-document.head.appendChild(ph);
-
-// ── Toast ──
-function showToast(msg) {
-  const t = document.getElementById('toast');
-  t.textContent = msg;
-  t.classList.add('show');
-  setTimeout(() => t.classList.remove('show'), 2200);
-}
-
-// ── Clear ──
-document.getElementById('btnClear').addEventListener('click', () => {
-  editor.innerHTML = '';
-  rainbowIndex = 0;
-  updateStatus();
-  showToast('✦ Lienzo limpio');
-});
-
-// ── Copy ──
-document.getElementById('btnCopy').addEventListener('click', () => {
-  navigator.clipboard.writeText(editor.innerText).then(() => {
-    showToast('✦ ¡Copiado al portapapeles!');
   });
-});
 
-// ── Download ──
-document.getElementById('btnDownload').addEventListener('click', () => {
-  const html = `<!DOCTYPE html>
-<html><head><meta charset="UTF-8">
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&display=swap" rel="stylesheet">
-<style>
-  body { background:#0a0010; font-family:'Caveat',cursive; font-size:24px;
-         padding:40px; line-height:1.7; }
-</style></head><body>${editor.innerHTML}</body></html>`;
+  // ==================== EDITOR Y HERRAMIENTAS ====================
+  const editor = document.getElementById('editor');
+  const sizeSlider = document.getElementById('sizeSlider');
+  const sizeLabel = document.getElementById('sizeLabel');
 
-  const blob = new Blob([html], {type:'text/html'});
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = 'rainbow-note.html';
-  a.click();
-  showToast('✦ ¡Guardado como HTML!');
-});
+  sizeSlider.addEventListener('input', () => {
+    sizeLabel.textContent = sizeSlider.value;
+    editor.style.fontSize = sizeSlider.value + 'px';
+  });
+
+  // Negrita y cursiva usando execCommand (funciona con selección)
+  document.getElementById('btnBold').addEventListener('click', () => document.execCommand('bold'));
+  document.getElementById('btnItalic').addEventListener('click', () => document.execCommand('italic'));
+
+  // Colores sólidos (paleta)
+  const swatchColors = [
+    {c:'#ff0080',n:'Rosa'},{c:'#ff6600',n:'Naranja'},{c:'#ffdd00',n:'Amarillo'},
+    {c:'#00ff88',n:'Verde'},{c:'#00aaff',n:'Azul'},{c:'#8844ff',n:'Índigo'},
+    {c:'#ff00ff',n:'Violeta'},{c:'#ffffff',n:'Blanco'}
+  ];
+  const swatchWrap = document.getElementById('swatches');
+  swatchColors.forEach(({c,n}) => {
+    const sw = document.createElement('div');
+    sw.className = 'swatch';
+    sw.style.background = c;
+    sw.style.boxShadow = `0 0 8px ${c}`;
+    sw.title = n;
+    sw.addEventListener('click', () => {
+      document.querySelectorAll('.swatch').forEach(s => s.classList.remove('selected'));
+      sw.classList.add('selected');
+      // Aplicar color sólido a la selección
+      document.execCommand('foreColor', false, c);
+      showToast(`Color cambiado a ${n}`);
+    });
+    swatchWrap.appendChild(sw);
+  });
+
+  // Funciones para aplicar estilos especiales (rainbow y glow)
+  function applyRainbowToSelection() {
+    const selection = window.getSelection();
+    if (selection.isCollapsed) { showToast("Selecciona algún texto primero"); return; }
+    const range = selection.getRangeAt(0);
+    const selectedContent = range.extractContents();
+    const span = document.createElement('span');
+    // Recorrer los nodos de texto y envolver cada carácter con un span de color arcoíris
+    const wrapper = document.createElement('span');
+    const text = selectedContent.textContent;
+    const rainbowColors = ['#ff0080','#ff6600','#ffdd00','#00ff88','#00aaff','#8844ff','#ff00ff'];
+    for (let i = 0; i < text.length; i++) {
+      const charSpan = document.createElement('span');
+      charSpan.textContent = text[i];
+      charSpan.style.color = rainbowColors[i % rainbowColors.length];
+      charSpan.style.textShadow = `0 0 4px ${charSpan.style.color}88`;
+      wrapper.appendChild(charSpan);
+    }
+    range.insertNode(wrapper);
+    selection.removeAllRanges();
+    selection.addRange(range);
+    showToast("🌈 Arcoíris aplicado");
+  }
+
+  function applyGlowToSelection() {
+    const selection = window.getSelection();
+    if (selection.isCollapsed) { showToast("Selecciona algún texto primero"); return; }
+    const range = selection.getRangeAt(0);
+    const selectedContent = range.extractContents();
+    const wrapper = document.createElement('span');
+    const text = selectedContent.textContent;
+    const rainbowColors = ['#ff0080','#ff6600','#ffdd00','#00ff88','#00aaff','#8844ff','#ff00ff'];
+    for (let i = 0; i < text.length; i++) {
+      const charSpan = document.createElement('span');
+      charSpan.textContent = text[i];
+      const color = rainbowColors[i % rainbowColors.length];
+      charSpan.style.color = color;
+      charSpan.style.textShadow = `0 0 6px ${color}, 0 0 18px ${color}99, 0 0 40px ${color}44`;
+      charSpan.style.animation = `glowPulse 1.5s ease-in-out infinite alternate`;
+      wrapper.appendChild(charSpan);
+    }
+    range.insertNode(wrapper);
+    selection.removeAllRanges();
+    selection.addRange(range);
+    showToast("✨ Brillo neón aplicado");
+  }
+
+  function removeColorsFromSelection() {
+    const selection = window.getSelection();
+    if (selection.isCollapsed) { showToast("Selecciona texto para quitar colores"); return; }
+    const range = selection.getRangeAt(0);
+    const selectedContent = range.extractContents();
+    const plainText = selectedContent.textContent;
+    range.deleteContents();
+    range.insertNode(document.createTextNode(plainText));
+    selection.removeAllRanges();
+    selection.addRange(range);
+    showToast("⬜ Color normalizado");
+  }
+
+  document.getElementById('btnRainbow').addEventListener('click', applyRainbowToSelection);
+  document.getElementById('btnGlow').addEventListener('click', applyGlowToSelection);
+  document.getElementById('btnNormal').addEventListener('click', removeColorsFromSelection);
+
+  // Contador de caracteres/palabras y placeholder
+  function updateStatus() {
+    const text = editor.innerText;
+    document.getElementById('charCount').textContent = `${text.length} caractere${text.length !== 1 ? 's' : ''}`;
+    const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+    document.getElementById('wordCount').textContent = `${words} palabra${words !== 1 ? 's' : ''}`;
+    editor.dataset.empty = text.length === 0 ? 'true' : 'false';
+  }
+  editor.addEventListener('input', updateStatus);
+  updateStatus();
+
+  // Toast
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2200);
+  }
+
+  // Limpiar todo el contenido
+  document.getElementById('btnClear').addEventListener('click', () => {
+    editor.innerHTML = '';
+    updateStatus();
+    showToast('✦ Lienzo limpio');
+  });
+
+  // Copiar texto plano
+  document.getElementById('btnCopy').addEventListener('click', () => {
+    navigator.clipboard.writeText(editor.innerText).then(() => showToast('✦ ¡Copiado!'));
+  });
+
+  // Guardar como HTML
+  document.getElementById('btnDownload').addEventListener('click', () => {
+    const html = `<!DOCTYPE html><html><head><meta charset="UTF-8"><link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&display=swap" rel="stylesheet"><style>body { background:#0a0010; font-family:'Caveat',cursive; font-size:24px; padding:40px; line-height:1.7; }</style></head><body>${editor.innerHTML}</body></html>`;
+    const blob = new Blob([html], {type:'text/html'});
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'rainbow-note.html';
+    a.click();
+    showToast('✦ ¡Guardado como HTML!');
+  });
+
+  // Añadir la animación glowPulse
+  const styleGlow = document.createElement('style');
+  styleGlow.textContent = `@keyframes glowPulse { from { filter: brightness(1); } to { filter: brightness(1.5) drop-shadow(0 0 6px currentColor); } }`;
+  document.head.appendChild(styleGlow);
 </script>
 </body>
 </html>
